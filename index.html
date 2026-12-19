@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b3d17">
+<title>Statistiche Calcio</title>
+<style>
+  :root {
+    --erba: #1e7b34; --erba-scura: #0b3d17; --notte: #062611; --carta: #123f1f;
+    --gesso: #f4f7f2; --giallo: #ffd54f; --rosso: #ff5252;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--gesso); line-height: 1.4;
+    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--erba-scura) repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 72px, transparent 72px 144px);
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(180deg, var(--notte), var(--erba-scura));
+    border-bottom: 4px solid var(--erba);
+    padding: max(16px, env(safe-area-inset-top)) 16px 14px;
+  }
+  .testa { max-width: 920px; margin: 0 auto; display: flex; gap: 14px; align-items: center; }
+  .logo {
+    width: 64px; height: 64px; flex: none; border-radius: 50%; background: #fff;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    border: 3px solid var(--giallo);
+  }
+  .logo img { width: 82%; height: 82%; object-fit: contain; }
+  .logo span { font-size: 30px; }
+  h1 { margin: 0; font-size: 22px; line-height: 1.15; }
+  .sottotitolo { margin: 4px 0 0; color: var(--giallo); font-weight: 700; font-size: 14px; }
+  .dettagli { margin: 3px 0 0; color: rgba(244,247,242,.72); font-size: 12.5px; }
+  nav {
+    position: sticky; top: 0; z-index: 5; background: rgba(6,38,17,.94);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(244,247,242,.1);
+  }
+  nav .scorri { max-width: 920px; margin: 0 auto; display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; scrollbar-width: none; }
+  nav .scorri::-webkit-scrollbar { display: none; }
+  nav button {
+    flex: none; color: var(--gesso); background: transparent; font: inherit; font-size: 13px; font-weight: 700;
+    padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(244,247,242,.3); white-space: nowrap; cursor: pointer;
+  }
+  nav button:active, nav button:hover { background: var(--giallo); color: #2a2100; border-color: var(--giallo); }
+  main { max-width: 920px; margin: 0 auto; padding: 14px 12px 8px; }
+  section {
+    background: rgba(18,63,31,.96); border-radius: 18px; padding: 14px 14px 10px; margin: 0 0 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25); scroll-margin-top: 64px;
+  }
+  h2 {
+    margin: 0 0 10px; color: var(--giallo); font-size: 14px; letter-spacing: .06em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2::before { content: ""; width: 4px; height: 16px; background: var(--giallo); border-radius: 2px; }
+  h3 { margin: 0; font-size: 19px; }
+  h4 { margin: 14px 0 6px; color: var(--giallo); font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; }
+  p { margin: 6px 0; }
+  .nota { font-size: 12.5px; color: rgba(244,247,242,.68); }
+  .tabella {
+    overflow-x: auto; margin: 4px 0 10px; border-radius: 12px; -webkit-overflow-scrolling: touch;
+    /* Ombra sul bordo quando la tabella continua di lato */
+    background:
+      linear-gradient(90deg, #123f1f 30%, rgba(18,63,31,0)) left center / 28px 100% no-repeat local,
+      linear-gradient(270deg, #123f1f 30%, rgba(18,63,31,0)) right center / 28px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.55), transparent) left center / 14px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.55), transparent) right center / 14px 100% no-repeat scroll;
+  }
+  details.scheda .tabella {
+    background:
+      linear-gradient(90deg, #284f33 30%, rgba(40,79,51,0)) left center / 28px 100% no-repeat local,
+      linear-gradient(270deg, #284f33 30%, rgba(40,79,51,0)) right center / 28px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.55), transparent) left center / 14px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.55), transparent) right center / 14px 100% no-repeat scroll;
+  }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 14px; }
+  table.compatta { font-size: 13px; }
+  th {
+    background: var(--erba); color: #fff; font-size: 12.5px; font-weight: 800; padding: 8px 7px;
+    text-align: center; white-space: nowrap;
+  }
+  td { padding: 7px; text-align: center; border-bottom: 1px solid rgba(244,247,242,.07); white-space: nowrap; }
+  th.s, td.s { text-align: left; }
+  tbody tr:nth-child(even) td { background: rgba(244,247,242,.04); }
+  tr.tot td { font-weight: 800; color: var(--giallo); border-top: 2px solid rgba(255,213,79,.5); }
+  .kv { display: flex; gap: 10px; padding: 5px 0; border-bottom: 1px dashed rgba(244,247,242,.1); }
+  .kv b { flex: 0 0 38%; max-width: 190px; color: rgba(244,247,242,.9); }
+  .kv span { flex: 1; min-width: 0; }
+  .fascia {
+    display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap;
+    background: rgba(244,247,242,.09); border-radius: 10px; padding: 8px 10px; margin: 14px 0 4px;
+  }
+  .fascia span { font-size: 13px; color: rgba(244,247,242,.85); }
+  .fascia b { color: var(--giallo); white-space: nowrap; }
+  .giocatore { display: flex; align-items: center; gap: 12px; margin: 4px 0 8px; }
+  .giocatore p { margin: 2px 0 0; color: rgba(244,247,242,.75); }
+  .foto { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--giallo); flex: none; background: #fff; }
+  .maglia {
+    width: 46px; height: 46px; flex: none; border-radius: 12px; background: var(--gesso); color: var(--erba-scura);
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px;
+  }
+  details.scheda { background: rgba(244,247,242,.06); border-radius: 14px; margin: 8px 0; overflow: hidden; }
+  details.scheda[open] { background: rgba(244,247,242,.09); }
+  summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "▾"; margin-left: auto; color: var(--giallo); font-size: 18px; transition: transform .15s; }
+  details[open] > summary::after { transform: rotate(180deg); }
+  .nome { display: flex; flex-direction: column; min-width: 0; }
+  .nome b { font-size: 16px; }
+  .nome small { color: rgba(244,247,242,.7); font-size: 12.5px; }
+  .corpo { padding: 0 12px 10px; }
+  .stato {
+    margin: 32px auto; max-width: 520px; text-align: center; background: rgba(18,63,31,.96);
+    border-radius: 18px; padding: 26px 20px; box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  }
+  .stato .icona { font-size: 42px; display: block; margin-bottom: 8px; }
+  .stato.errore b { color: var(--giallo); display: block; font-size: 17px; margin-bottom: 6px; }
+  .palla { display: inline-block; animation: gira 1.1s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  footer {
+    max-width: 920px; margin: 0 auto; padding: 6px 16px max(22px, env(safe-area-inset-bottom));
+    text-align: center; font-size: 12px; color: rgba(244,247,242,.6);
+  }
+  @media (min-width: 700px) {
+    body { font-size: 16px; }
+    h1 { font-size: 28px; }
+    .logo { width: 76px; height: 76px; }
+  }
+  @media print {
+    body { background: #fff; color: #142014; }
+    header, nav, footer { display: none; }
+    section { box-shadow: none; background: #fff; border: 1px solid #ccd; break-inside: avoid; }
+    h2, h4, tr.tot td, .fascia b { color: #0b3d17; }
+    details.scheda { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="testa">
+    <div class="logo" id="logo"><span aria-hidden="true">⚽</span></div>
+    <div>
+      <h1 id="squadra">Statistiche Calcio</h1>
+      <p class="sottotitolo" id="sottotitolo"></p>
+      <p class="dettagli" id="dettagli"></p>
+    </div>
+  </div>
+</header>
+<nav id="indice" hidden><div class="scorri" id="voci"></div></nav>
+<main id="contenuto">
+  <div class="stato" id="attesa"><span class="icona palla" aria-hidden="true">⚽</span>Caricamento delle statistiche…</div>
+</main>
+<footer id="piede">Pagina in sola lettura, pubblicata con l'app Statistiche Calcio.</footer>
+<script>
+(function () {
+  "use strict";
+  var contenuto = document.getElementById("contenuto");
+
+  function mostraErrore(titolo, testo) {
+    contenuto.innerHTML = "";
+    var box = document.createElement("div");
+    box.className = "stato errore";
+    box.setAttribute("data-errore", "1");
+    var icona = document.createElement("span");
+    icona.className = "icona";
+    icona.textContent = "🥅";
+    var b = document.createElement("b");
+    b.textContent = titolo;
+    var p = document.createElement("div");
+    p.textContent = testo;
+    box.appendChild(icona);
+    box.appendChild(b);
+    box.appendChild(p);
+    contenuto.appendChild(box);
+  }
+
+  function base64(s) {
+    var bin = atob(s);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function base64url(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    return base64(s);
+  }
+
+  function costruisciIndice() {
+    var voci = document.getElementById("voci");
+    voci.innerHTML = "";
+    var titoli = contenuto.querySelectorAll("section > h2");
+    for (var i = 0; i < titoli.length; i++) {
+      var sezione = titoli[i].parentNode;
+      sezione.id = "sezione-" + (i + 1);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("data-sezione", sezione.id);
+      b.textContent = titoli[i].textContent.replace(/\s*\(\d+\)\s*$/, "");
+      b.addEventListener("click", function () {
+        var dest = document.getElementById(this.getAttribute("data-sezione"));
+        if (dest) dest.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      voci.appendChild(b);
+    }
+    document.getElementById("indice").hidden = titoli.length < 2;
+  }
+
+  function mostra(p) {
+    document.title = p.team + " · Statistiche";
+    document.getElementById("squadra").textContent = p.team;
+    document.getElementById("sottotitolo").textContent = p.subtitle || "";
+    document.getElementById("dettagli").textContent = p.details || "";
+    if (typeof p.logo === "string" && p.logo.indexOf("data:image/") === 0) {
+      var logo = document.getElementById("logo");
+      logo.innerHTML = "";
+      var img = document.createElement("img");
+      img.alt = "Logo " + p.team;
+      img.src = p.logo;
+      logo.appendChild(img);
+    }
+    contenuto.innerHTML = p.html;
+    document.getElementById("piede").textContent =
+      "Aggiornato il " + p.generated + " · Pagina in sola lettura, pubblicata con l'app Statistiche Calcio.";
+    costruisciIndice();
+    document.body.setAttribute("data-pronta", "1");
+  }
+
+  function carica() {
+    var frammento = (location.hash || "").replace(/^#/, "");
+    try { frammento = decodeURIComponent(frammento); } catch (e) { /* lascio il testo com'è */ }
+    var punto = frammento.indexOf(".");
+    var id = punto > 0 ? frammento.slice(0, punto) : "";
+    // Alcune app aggiungono un punto o altri segni alla fine del link: li ignoro
+    var chiave = punto > 0 ? frammento.slice(punto + 1).replace(/[^A-Za-z0-9_-].*$/, "") : "";
+    if (!/^[A-Za-z0-9_-]{8,40}$/.test(id) || !/^[A-Za-z0-9_-]{40,50}$/.test(chiave)) {
+      mostraErrore("Link incompleto", "Apri il link completo che ti è stato inviato, compresa la parte dopo il simbolo #.");
+      return;
+    }
+    if (!window.crypto || !window.crypto.subtle || !window.fetch || !window.TextDecoder) {
+      mostraErrore("Browser non supportato", "Aggiorna il browser oppure apri il link con Chrome, Safari, Firefox o Edge recenti.");
+      return;
+    }
+    fetch("dati/" + id + ".json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 404) throw { titolo: "Pagina non trovata", testo: "Questa pagina non esiste o non è ancora online: se è appena stata pubblicata, riprova tra un paio di minuti." };
+        if (!r.ok) throw { titolo: "Pagina non disponibile", testo: "Il sito non risponde (codice " + r.status + "). Riprova più tardi." };
+        return r.json();
+      })
+      .then(function (busta) {
+        if (busta.ritirato) throw { titolo: "Pagina ritirata", testo: "Chi ha pubblicato queste statistiche ha ritirato la pagina." };
+        return window.crypto.subtle.importKey("raw", base64url(chiave), { name: "AES-GCM" }, false, ["decrypt"])
+          .then(function (k) {
+            return window.crypto.subtle.decrypt({ name: "AES-GCM", iv: base64(busta.iv) }, k, base64(busta.data));
+          })
+          .catch(function () {
+            throw { titolo: "Link non valido", testo: "Il link non è corretto oppure è stato sostituito da uno nuovo: chiedi il link aggiornato." };
+          });
+      })
+      .then(function (dati) {
+        mostra(JSON.parse(new TextDecoder("utf-8").decode(dati)));
+      })
+      .catch(function (e) {
+        if (e && e.titolo) mostraErrore(e.titolo, e.testo);
+        else mostraErrore("Connessione non riuscita", "Controlla di essere collegato a internet e ricarica la pagina.");
+      });
+  }
+
+  window.addEventListener("hashchange", function () { location.reload(); });
+  carica();
+})();
+</script>
+</body>
+</html>
